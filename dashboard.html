@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — NeedSeek</title><meta name="description" content="Your NeedSeek dashboard: need board, seller offers, comparison, deals and activity.">
+<link rel="stylesheet" href="styles.css"></head>
+<body data-page="dashboard">
+<div class="dash">
+<aside class="sidebar">
+<a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+<button class="side-link active" data-tab="board" onclick="switchTab('board')">📌 Need board<span class="count" id="countBoard">0</span></button>
+<button class="side-link" data-tab="post" onclick="switchTab('post')">➕ Post a need</button>
+<button class="side-link" data-tab="offers" onclick="switchTab('offers')">⚖️ Offers &amp; compare<span class="count" id="countOffers">0</span></button>
+<button class="side-link" data-tab="deals" onclick="switchTab('deals')">🤝 Deals</button>
+<button class="side-link" data-tab="activity" onclick="switchTab('activity')">🕘 Activity</button>
+<a class="side-link" href="pricing.html">💳 Pricing</a>
+<a class="side-link" href="settings.html">⚙️ Settings</a>
+<div class="spacer"></div>
+<div class="side-user"><span class="avatar" id="sideAvatar">N</span><div><b id="sideName">User</b><small id="sideEmail"></small></div></div>
+<button class="side-link" onclick="logout()">🚪 Log out</button>
+</aside>
+
+<main class="main">
+<div class="topbar"><div><h1 id="dashHello">Dashboard</h1><p>Post a need, compare seller offers, accept the best deal. <span class="tag tag-demo">Demo</span> = sample data; your data stays in this browser.</p></div>
+<div class="right"><button class="btn btn-primary btn-sm" onclick="switchTab('post')">➕ Post a need</button><a class="btn btn-sm" href="settings.html">⚙️ Settings</a><button class="btn btn-sm" onclick="logout()">Log out</button></div></div>
+
+<div class="stats">
+<div class="stat"><div class="n" id="stNeeds">0</div><div class="l">Needs on board</div></div>
+<div class="stat"><div class="n orange" id="stOffers">0</div><div class="l">Seller offers</div></div>
+<div class="stat"><div class="n" id="stDeals">0</div><div class="l">Deals accepted</div></div>
+<div class="stat"><div class="n orange" id="stSaved">₹0</div><div class="l">Saved vs budget</div></div>
+</div>
+
+<div class="panel">
+<!-- BOARD -->
+<div class="view active" id="view-board">
+<h3 class="vtitle">Public need board</h3>
+<p class="vsub">Open needs from buyers. Sellers: pick a need and send your offer.</p>
+<div class="toolbar">
+<input class="grow" id="searchInput" type="search" placeholder="Search needs… (e.g. iPhone, plumber, laptop)" oninput="renderBoard()">
+<select id="filterCat" onchange="renderBoard()"><option value="">All categories</option></select>
+<select id="filterStatus" onchange="renderBoard()"><option value="">All statuses</option><option value="open">Open</option><option value="offers">Has offers</option><option value="deal">Deal accepted</option><option value="closed">Closed</option></select>
+<select id="sortBy" onchange="renderBoard()"><option value="new">Newest first</option><option value="budgetHigh">Budget: high → low</option><option value="budgetLow">Budget: low → high</option><option value="deadline">Deadline soonest</option><option value="offers">Most offers</option></select>
+</div>
+<div id="boardList" class="board"></div>
+<div id="boardEmpty" class="empty" style="display:none"><div class="big">🗂️</div><h4>No needs match</h4><p>Nothing here yet for this search or filter. Post the first need and sellers can start sending offers.</p><button class="btn btn-primary" onclick="switchTab('post')">Post a need</button></div>
+</div>
+
+<!-- POST -->
+<div class="view" id="view-post">
+<h3 class="vtitle">Post your need</h3>
+<p class="vsub">Be specific — sellers can only offer well when the need is clear. Posting is free.</p>
+<form id="needForm" novalidate><div class="form-grid">
+<div class="field full" id="f-title"><label for="needTitle">What do you need? *</label><input id="needTitle" maxlength="90" placeholder="e.g. Used iPhone 13, 128GB, battery health 85%+"><span class="err">Please describe your need (at least 8 characters).</span></div>
+<div class="field" id="f-cat"><label for="needCat">Category *</label><select id="needCat"><option value="">Choose a category…</option></select><span class="err">Please pick a category.</span></div>
+<div class="field" id="f-budget"><label for="needBudget">Your budget (₹) *</label><input id="needBudget" type="number" min="1" step="1" placeholder="e.g. 32000"><span class="err">Enter a budget greater than ₹0.</span></div>
+<div class="field" id="f-deadline"><label for="needDeadline">Needed by *</label><input id="needDeadline" type="date"><span class="err">Pick a deadline that is today or later.</span></div>
+<div class="field"><label for="needLocation">Location (optional)</label><input id="needLocation" maxlength="60" placeholder="e.g. Guwahati, Assam"></div>
+<div class="field full"><label for="needDesc">Details (optional)</label><textarea id="needDesc" maxlength="500" placeholder="Condition, colour, must-haves, delivery preference…"></textarea><span class="hint"><span id="descCount">0</span>/500 characters</span></div>
+</div>
+<div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+<button type="submit" class="btn btn-primary" style="padding:13px 26px">Publish need →</button>
+<button type="button" class="btn" onclick="fillExample()">Fill an example</button>
+</div></form>
+</div>
+
+<!-- OFFERS -->
+<div class="view" id="view-offers">
+<h3 class="vtitle">Offers &amp; compare</h3>
+<p class="vsub">Select a need to see every seller offer in one table. Accepting an offer creates a deal and closes the need to new offers.</p>
+<div class="toolbar">
+<select class="grow" id="offerNeedSelect" onchange="renderOffers()"></select>
+<button class="btn btn-primary" id="addOfferBtn" onclick="openOfferModal()">+ Send seller offer</button>
+</div>
+<div id="offerSummary"></div><div id="offersArea"></div>
+</div>
+
+<!-- DEALS -->
+<div class="view" id="view-deals">
+<h3 class="vtitle">Your deals</h3>
+<p class="vsub">Accepted offers, tracked from confirmed to completed. Demo only — no payment happens here.</p>
+<div id="dealList"></div>
+<div id="dealEmpty" class="empty" style="display:none"><div class="big">🤝</div><h4>No deals yet</h4><p>When you accept a seller offer, the deal appears here with its status so you can track it to completion.</p><button class="btn btn-primary" onclick="switchTab('offers')">Compare offers</button></div>
+</div>
+
+<!-- ACTIVITY -->
+<div class="view" id="view-activity">
+<h3 class="vtitle">Activity</h3>
+<p class="vsub">Everything that happened in this browser — posts, offers, deals and logins.</p>
+<div id="activityList" class="activity"></div>
+</div>
+</div>
+</main>
+</div>
+
+<div class="overlay" id="offerOverlay" onclick="if(event.target===this)closeOfferModal()">
+<div class="modal">
+<button class="close" onclick="closeOfferModal()" aria-label="Close">✕</button>
+<h3>Send a seller offer</h3><p class="msub" id="offerForText">For this need</p>
+<form id="offerForm" class="stack" novalidate>
+<div class="field" id="f-seller"><label for="offerSeller">Seller / shop name *</label><input id="offerSeller" maxlength="50" placeholder="e.g. City Electronics"><span class="err">Enter the seller name.</span></div>
+<div class="form-grid">
+<div class="field" id="f-price"><label for="offerPrice">Your price (₹) *</label><input id="offerPrice" type="number" min="1" placeholder="e.g. 29500"><span class="err">Enter a price above ₹0.</span></div>
+<div class="field" id="f-days"><label for="offerDays">Delivery in (days) *</label><input id="offerDays" type="number" min="0" max="90" placeholder="e.g. 2"><span class="err">0–90 days.</span></div>
+</div>
+<div class="field"><label for="offerNote">Note to buyer (optional)</label><textarea id="offerNote" maxlength="300" placeholder="Condition, warranty, what's included…"></textarea></div>
+<button type="submit" class="btn btn-primary" style="padding:13px">Send offer →</button>
+</form>
+</div></div>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
