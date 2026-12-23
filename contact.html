@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — NeedSeek</title>
+<meta name="description" content="Contact NeedSeek — questions, feedback and seller interest. Demo form, no fake email address.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a00'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E"></head>
+<body data-page="contact">
+<header><div class="nav">
+<a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+<nav id="mainNav"><a href="index.html#features">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html" class="active">Contact</a></nav>
+<div class="nav-right" id="navAuth"><a class="btn btn-ghost btn-sm" href="login.html">Log in</a><a class="btn btn-primary btn-sm" href="signup.html">Sign up</a><button class="burger" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<div class="page-hero"><div class="wrap"><span class="eyebrow"><i></i> Contact</span><h1>Talk to us</h1><p>Questions, feedback or a seller interested in joining at launch? Send a message below.</p></div></div>
+<section style="padding-top:44px"><div class="wrap"><div class="contact-grid">
+<div class="panel">
+<h3 class="vtitle">Send a message</h3>
+<p class="vsub">We read every message and reply as soon as we can.</p>
+<div class="demo-note">Honest demo note: this form is part of the MVP demo — messages are <b>not sent to a server yet</b> and no email is delivered. Submitting only confirms the form works and saves a copy in your browser. A real contact channel opens at launch; we won't publish a fake email address here.</div>
+<form id="contactForm" class="stack" novalidate>
+<div class="field" id="f-cName"><label for="cName">Your name</label><input id="cName" maxlength="60" placeholder="Your name" autocomplete="name"><span class="err">Please enter your name.</span></div>
+<div class="field" id="f-cEmail"><label for="cEmail">Your email</label><input id="cEmail" type="email" placeholder="Your email address" autocomplete="email"><span class="err">Enter a valid email address.</span></div>
+<div class="field"><label for="cTopic">Topic</label><select id="cTopic"><option>General question</option><option>I'm a seller / shop</option><option>Feedback on the demo</option><option>Report a problem</option><option>Partnership</option></select></div>
+<div class="field" id="f-cMsg"><label for="cMsg">Message</label><textarea id="cMsg" maxlength="1000" placeholder="How can we help?"></textarea><span class="err">Please write a message (at least 10 characters).</span></div>
+<button type="submit" class="btn btn-primary" style="padding:14px;width:100%">Send message →</button>
+</form></div>
+<div>
+<div class="card" style="margin-bottom:18px"><div class="ico">❓</div><h3>Quick answers first</h3><p>Most questions about how NeedSeek works, demo data and pricing are answered on the <a href="faq.html" style="color:var(--orange);font-weight:900">FAQ page</a>.</p></div>
+<div class="card" style="margin-bottom:18px"><div class="ico">🏪</div><h3>Sellers &amp; shops</h3><p>Interested in receiving real buyer needs at launch? Pick “I'm a seller / shop” in the form and tell us your category and city.</p></div>
+<div class="card"><div class="ico">🔒</div><h3>Your privacy</h3><p>Nothing you type here leaves this browser in the demo. See our <a href="privacy.html" style="color:var(--orange);font-weight:900">Privacy Policy</a> for exactly what is stored and where.</p></div>
+</div></div></div></section>
+
+</main>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a><p>The reverse marketplace. Buyers post needs, sellers compete with offers, the best deal wins. Currently an MVP demo — sample data is labelled DEMO.</p></div>
+<div><h4>Product</h4><ul><li><a href="index.html#features">Features</a></li><li><a href="index.html#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="signup.html">Post a need</a></li><li><a href="login.html">Log in</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="terms.html">Terms of Use</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Refund Policy</a></li></ul></div>
+</div>
+<div class="copy"><span>© 2026 NeedSeek. All rights reserved. MVP demo — sample listings are labelled DEMO.</span><span>Made for buyers first.</span></div>
+</div></footer>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
