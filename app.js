@@ -21,8 +21,8 @@ function setInvalid(id,bad){var el=$(id);if(el)el.classList.toggle("invalid",!!b
 function demoSeed(){
   var now=Date.now(),day=864e5;
   var needs=[
-    {id:"demo1",title:"Used iPhone 13, 128GB, battery health 85%+",cat:"Electronics",budget:32000,deadline:new Date(now+3*day).toISOString().slice(0,10),location:"Guwahati, Assam",desc:"Demo listing. Any colour, bill preferred, no screen damage.",owner:"Demo Buyer",demo:true,created:now-2*36e5,dealOfferId:null,stage:null,closed:false},
-    {id:"demo2",title:"Plumber for bathroom leakage — urgent",cat:"Services",budget:1500,deadline:new Date(now+1*day).toISOString().slice(0,10),location:"Bongaigaon, Assam",desc:"Demo listing. Leakage under washbasin, visit today if possible.",owner:"Demo Buyer",demo:true,created:now-5*36e5,dealOfferId:null,stage:null,closed:false},
+    {id:"demo1",title:"Used iPhone 13, 128GB, battery health 85%+",cat:"Electronics",budget:32000,deadline:new Date(now+3*day).toISOString().slice(0,10),location:"Bengaluru, India",desc:"Demo listing. Any colour, bill preferred, no screen damage.",owner:"Demo Buyer",demo:true,created:now-2*36e5,dealOfferId:null,stage:null,closed:false},
+    {id:"demo2",title:"Plumber for bathroom leakage — urgent",cat:"Services",budget:1500,deadline:new Date(now+1*day).toISOString().slice(0,10),location:"Pune, India",desc:"Demo listing. Leakage under washbasin, visit today if possible.",owner:"Demo Buyer",demo:true,created:now-5*36e5,dealOfferId:null,stage:null,closed:false},
     {id:"demo3",title:"Logo + brand kit for a cloud kitchen",cat:"Jobs & Freelance",budget:5000,deadline:new Date(now+5*day).toISOString().slice(0,10),location:"Remote",desc:"Demo listing. Logo, menu template and Instagram kit.",owner:"Demo Buyer",demo:true,created:now-26*36e5,dealOfferId:null,stage:null,closed:false}
   ];
   var offers=[
@@ -148,7 +148,7 @@ function fillExample(){
   $("needTitle").value="Study table + chair, good condition";
   $("needCat").value="Home & Living";$("needBudget").value="4500";
   var d=new Date(Date.now()+4*864e5);$("needDeadline").value=d.toISOString().slice(0,10);
-  $("needLocation").value="Guwahati, Assam";$("needDesc").value="Wooden preferred, delivery to home if possible.";
+  $("needLocation").value="Bengaluru, India";$("needDesc").value="Wooden preferred, delivery to home if possible.";
   updateDescCount();
 }
 function updateDescCount(){if($("descCount"))$("descCount").textContent=$("needDesc").value.length;}
