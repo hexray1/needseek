@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeedSeek — Post your need. Sellers compete. You choose.</title>
+<meta name="description" content="NeedSeek flips shopping: post what you need, sellers send offers, compare them side by side and accept the best deal.">
+<style>
+:root{
+  --bg:#0a0a0c;--bg2:#101014;--card:#15151b;--card2:#1b1b23;--line:#262632;
+  --text:#f5f3ef;--muted:#a7a5ad;--faint:#74727e;
+  --orange:#ff6a00;--orange2:#ff8a2a;--orange-soft:rgba(255,106,0,.13);
+  --green:#2ee59d;--red:#ff5d5d;--amber:#ffb02e;--blue:#5db2ff;
+  --r:16px;--shadow:0 24px 60px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+::selection{background:var(--orange);color:#fff}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(10,10,12,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:-.4px}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--orange),#ff3d00);display:grid;place-items:center;font-size:18px;box-shadow:0 8px 22px rgba(255,106,0,.35)}
+.logo span{color:var(--orange)}
+.nav nav{display:flex;gap:22px;margin-left:8px}
+.nav nav a{color:var(--muted);font-size:14.5px;font-weight:600}
+.nav nav a:hover{color:var(--text)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card2);color:var(--text);padding:10px 18px;border-radius:12px;font-weight:700;font-size:14.5px;transition:.18s}
+.btn:hover{border-color:#3a3a4a;transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--orange),#ff4d00);border-color:transparent;color:#fff;box-shadow:0 10px 26px rgba(255,106,0,.32)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:7px 13px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.user-chip{display:none;align-items:center;gap:9px;background:var(--card2);border:1px solid var(--line);padding:6px 12px 6px 6px;border-radius:999px;font-weight:700;font-size:13.5px}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#ff3d00);display:grid;place-items:center;font-size:13px;color:#fff;font-weight:900}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);width:40px;height:40px;font-size:18px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:86px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 420px at 82% -8%,rgba(255,106,0,.22),transparent 62%),radial-gradient(560px 380px at 8% 12%,rgba(255,61,0,.10),transparent 60%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--orange-soft);border:1px solid rgba(255,106,0,.35);color:var(--orange2);font-size:12.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--orange);display:block;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.05;letter-spacing:-1.6px;font-weight:900;margin:20px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(92deg,var(--orange2),#ff3d00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:540px}
+.hero-cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-cta .btn{padding:14px 24px;font-size:15.5px;border-radius:14px}
+.hero-note{margin-top:16px;color:var(--faint);font-size:13.5px}
+.hero-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.hero-card h3{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.mini-need{display:flex;justify-content:space-between;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.mini-need b{font-size:15px;display:block}
+.mini-need small{color:var(--muted);font-size:12.5px}
+.mini-need .price{color:var(--orange2);font-weight:900;white-space:nowrap}
+.mini-offer{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px dashed var(--line);font-size:14px}
+.mini-offer .amt{margin-left:auto;font-weight:900}
+.tag{font-size:10.5px;font-weight:900;letter-spacing:.6px;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.tag-demo{background:rgba(255,176,46,.15);color:var(--amber);border:1px solid rgba(255,176,46,.4)}
+.tag-best{background:rgba(46,229,157,.13);color:var(--green);border:1px solid rgba(46,229,157,.4)}
+
+/* ---------- sections ---------- */
+section{padding:76px 0}
+.sec-head{max-width:680px;margin-bottom:40px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-1px;font-weight:900;line-height:1.12;margin:14px 0 12px}
+.sec-head p{color:var(--muted);font-size:16.5px}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.2s}
+.card:hover{border-color:#353545;transform:translateY(-3px)}
+.card .ico{width:48px;height:48px;border-radius:14px;background:var(--orange-soft);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:8px;letter-spacing:-.3px}
+.card p{color:var(--muted);font-size:14.5px}
+.step-num{font-size:13px;font-weight:900;color:var(--orange);letter-spacing:1px}
+
+/* ---------- app / core tool ---------- */
+.app-shell{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.app-tabs{display:flex;gap:6px;padding:14px 16px 0;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--bg2)}
+.tab{background:none;border:none;color:var(--muted);font-weight:800;font-size:14.5px;padding:11px 16px;border-radius:12px 12px 0 0;border-bottom:3px solid transparent}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--orange2);border-bottom-color:var(--orange)}
+.tab .count{background:var(--orange-soft);color:var(--orange2);border-radius:999px;padding:1px 8px;font-size:11.5px;margin-left:6px}
+.view{display:none;padding:26px}
+.view.active{display:block}
+.view h3.vtitle{font-size:21px;letter-spacing:-.4px;margin-bottom:4px}
+.view p.vsub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.2px}
+.field input,.field select,.field textarea{background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font-size:15px;outline:none;transition:.15s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-soft)}
+.field textarea{resize:vertical;min-height:84px}
+.field .hint{font-size:12px;color:var(--faint)}
+.field .err{font-size:12.5px;color:var(--red);display:none;font-weight:600}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red)}
+.field.invalid .err{display:block}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar .grow{flex:1;min-width:180px}
+.toolbar input,.toolbar select{background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 14px;font-size:14px;outline:none}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--orange)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.need-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.18s}
+.need-card:hover{border-color:#3a3a4c}
+.need-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.chip.cat{color:var(--orange2);border-color:rgba(255,106,0,.4);background:var(--orange-soft)}
+.status{font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-left:auto}
+.status.open{background:rgba(93,178,255,.13);color:var(--blue)}
+.status.offers{background:rgba(255,176,46,.14);color:var(--amber)}
+.status.deal{background:rgba(46,229,157,.13);color:var(--green)}
+.status.closed{background:rgba(167,165,173,.14);color:var(--muted)}
+.need-card h4{font-size:17px;letter-spacing:-.3px;line-height:1.3}
+.need-card .desc{color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.need-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:auto}
+.need-meta b{color:var(--text)}
+.need-meta .budget{color:var(--orange2);font-weight:900;font-size:15px}
+.need-actions{display:flex;gap:8px;margin-top:6px}
+.need-actions .btn{flex:1}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:52px 24px;text-align:center;color:var(--muted)}
+.empty .big{font-size:42px;margin-bottom:12px}
+.empty h4{color:var(--text);font-size:18px;margin-bottom:6px}
+.empty p{font-size:14px;max-width:420px;margin:0 auto 18px}
+
+/* offers table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:640px;background:var(--bg2)}
+th{text-align:left;font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--faint);padding:13px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+td{padding:14px 16px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.best-row td{background:rgba(46,229,157,.05)}
+td .seller{font-weight:800}
+td .sub{color:var(--muted);font-size:12.5px}
+td .amt{font-weight:900;font-size:16px;color:var(--orange2)}
+
+/* dashboard */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat .n{font-size:32px;font-weight:900;letter-spacing:-1px}
+.stat .n.orange{color:var(--orange2)}
+.stat .l{color:var(--muted);font-size:13px;font-weight:700;margin-top:2px}
+.deal-row{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;flex-wrap:wrap}
+.deal-row .grow{flex:1;min-width:200px}
+.deal-row b{display:block}
+.deal-row small{color:var(--muted)}
+.progress{height:8px;background:var(--card2);border-radius:999px;overflow:hidden;margin-top:10px;max-width:340px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:999px;transition:width .4s}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column}
+.plan.featured{border-color:var(--orange);background:linear-gradient(180deg,rgba(255,106,0,.09),var(--card) 55%);position:relative}
+.plan .pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.6px;padding:5px 14px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.plan h3{font-size:17px}
+.plan .amount{font-size:42px;font-weight:900;letter-spacing:-1.4px;margin:14px 0 2px}
+.plan .amount small{font-size:15px;color:var(--muted);font-weight:700}
+.plan .for{color:var(--muted);font-size:14px;margin-bottom:20px}
+.plan ul{list-style:none;margin-bottom:26px;display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:var(--muted)}
+.plan li::before{content:"✓";color:var(--orange2);font-weight:900;margin-right:10px}
+.plan .btn{margin-top:auto;width:100%;padding:13px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+.faq-item{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--text);text-align:left;padding:19px 22px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-q .chev{color:var(--orange2);transition:.25s;font-size:14px}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 22px 20px;color:var(--muted);font-size:15px}
+.faq-item.open .faq-a{display:block}
+
+/* modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(4,4,6,.78);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:22px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;padding:30px;box-shadow:var(--shadow);animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal h3{font-size:23px;letter-spacing:-.5px;margin-bottom:6px}
+.modal .msub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.modal .close{float:right;background:var(--card2);border:1px solid var(--line);color:var(--muted);width:34px;height:34px;border-radius:10px;font-size:16px}
+.auth-switch{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:20px}
+.auth-switch button{flex:1;background:none;border:none;color:var(--muted);font-weight:800;padding:10px;border-radius:10px;font-size:14.5px}
+.auth-switch button.active{background:var(--orange);color:#fff}
+.demo-note{background:rgba(255,176,46,.09);border:1px solid rgba(255,176,46,.35);color:#ffd9a0;border-radius:12px;padding:12px 15px;font-size:13px;margin-bottom:18px}
+.stack{display:flex;flex-direction:column;gap:15px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#1e1e28;border:1px solid var(--line);color:var(--text);padding:14px 22px;border-radius:14px;font-weight:700;font-size:14.5px;z-index:200;transition:.35s;box-shadow:var(--shadow);max-width:92vw;text-align:center;opacity:0}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#toast.error{border-color:var(--red)}
+#toast.success{border-color:var(--green)}
+
+footer{border-top:1px solid var(--line);padding:48px 0 34px;background:var(--bg2)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot p{color:var(--faint);font-size:13.5px;max-width:380px;margin-top:10px}
+.foot h4{font-size:13px;letter-spacing:.7px;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot ul a{color:var(--muted);font-size:14.5px}
+.foot ul a:hover{color:var(--orange2)}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid3,.price-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:18px 22px;border-bottom:1px solid var(--line);gap:16px}
+  .nav nav.open{display:flex}
+  .burger{display:block}
+  .form-grid{grid-template-columns:1fr}
+  section{padding:54px 0}
+  .view{padding:20px 16px}
+  .nav-right .btn-ghost{display:none}
+}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.hero{padding:56px 0 48px}.tab{padding:10px 11px;font-size:13.5px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+    <nav id="mainNav">
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#app">Live board</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <span class="user-chip" id="userChip"><span class="avatar" id="userAvatar">N</span><span id="userName">User</span></span>
+      <button class="btn btn-ghost btn-sm" id="loginBtn" onclick="openAuth('login')">Log in</button>
+      <button class="btn btn-primary btn-sm" id="signupBtn" onclick="openAuth('signup')">Get started</button>
+      <button class="btn btn-sm" id="logoutBtn" style="display:none" onclick="logout()">Log out</button>
+      <button class="burger" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i> Reverse marketplace · MVP</span>
+      <h1>Stop searching.<br>Post your need.<br><em>Sellers compete.</em></h1>
+      <p class="lead">Shopping today means opening ten tabs, comparing prices and still guessing. NeedSeek flips it: describe what you want and your budget — sellers send offers to you. Compare them side by side and accept the best one.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#app" onclick="switchTab('post')">Post a need →</a>
+        <a class="btn" href="#app" onclick="switchTab('board')">Browse the board</a>
+      </div>
+      <p class="hero-note">Free to post · No card needed · Demo data is clearly labelled <b>DEMO</b></p>
+    </div>
+    <div class="hero-card" aria-label="Example need and offers">
+      <h3>Live example <span class="tag tag-demo">Demo</span></h3>
+      <div class="mini-need">
+        <div><b>Used iPhone 13, 128GB, good battery</b><small>Electronics · Needed in 3 days · 4 offers</small></div>
+        <span class="price">₹32,000</span>
+      </div>
+      <div class="mini-offer"><span class="avatar">S</span> Seller offer A <span class="tag tag-best">Best value</span><span class="amt">₹29,500</span></div>
+      <div class="mini-offer"><span class="avatar">R</span> Seller offer B <small style="color:var(--muted)">· 2-day delivery</small><span class="amt">₹30,800</span></div>
+      <div class="mini-offer"><span class="avatar">K</span> Seller offer C <small style="color:var(--muted)">· 6-mo warranty</small><span class="amt">₹31,200</span></div>
+      <p style="color:var(--faint);font-size:12.5px;margin-top:14px">Illustrative example only — not real listings, users or prices.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><i></i> The problem</span>
+      <h2>Buying anything specific is still a full-time job</h2>
+      <p>Marketplaces are built for sellers to list — not for buyers to ask. If your need is specific, local, urgent or second-hand, you do all the work.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="ico">🔍</div><h3>Endless searching</h3><p>Ten tabs, five apps, twenty chats. The exact thing you need is buried under listings that almost match.</p></div>
+      <div class="card"><div class="ico">💸</div><h3>No real price signal</h3><p>Listed prices are asking prices. You never see what sellers would actually accept to win your order today.</p></div>
+      <div class="card"><div class="ico">⏳</div><h3>Urgent needs wait</h3><p>Need a plumber tonight, a part tomorrow, a room this week? Listing sites can't express urgency or deadline.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow"><i></i> How it works</span>
+      <h2>From need to deal in four steps</h2>
+      <p>Everything below works right now in the live tool — try the full flow end to end.</p>
+    </div>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+      <div class="card"><p class="step-num">STEP 01</p><div class="ico" style="margin-top:14px">📝</div><h3>Post your need</h3><p>Title, category, budget and deadline. Thirty seconds, no listing fees.</p></div>
+      <div class="card"><p class="step-num">STEP 02</p><div class="ico" style="margin-top:14px">📣</div><h3>Sellers send offers</h3><p>Your need appears on the public board. Sellers respond with price, delivery time and a note.</p></div>
+      <div class="card"><p class="step-num">STEP 03</p><div class="ico" style="margin-top:14px">⚖️</div><h3>Compare side by side</h3><p>Every offer in one table — price vs your budget, delivery, warranty. Best value is highlighted.</p></div>
+      <div class="card"><p class="step-num">STEP 04</p><div class="ico" style="margin-top:14px">🤝</div><h3>Accept &amp; track the deal</h3><p>Accept one offer and the deal moves through confirmed → in progress → completed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE APP -->
+<section id="app">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><i></i> Live core tool</span>
+      <h2>The NeedSeek board — working MVP</h2>
+      <p>Post a need, watch it appear on the public board, add seller offers, compare them and accept one. Your data stays in this browser (localStorage).</p>
+    </div>
+
+    <div class="app-shell">
+      <div class="app-tabs" role="tablist">
+        <button class="tab active" data-tab="board" onclick="switchTab('board')">📌 Need board<span class="count" id="countBoard">0</span></button>
+        <button class="tab" data-tab="post" onclick="switchTab('post')">➕ Post a need</button>
+        <button class="tab" data-tab="offers" onclick="switchTab('offers')">⚖️ Offers &amp; compare<span class="count" id="countOffers">0</span></button>
+        <button class="tab" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</button>
+        <button class="tab" data-tab="settings" onclick="switchTab('settings')">⚙️ Settings</button>
+      </div>
+
+      <!-- BOARD -->
+      <div class="view active" id="view-board">
+        <h3 class="vtitle">Public need board</h3>
+        <p class="vsub">Open needs from buyers. Sellers: pick a need and send your offer. <span class="tag tag-demo">Demo</span> = sample data.</p>
+        <div class="toolbar">
+          <input class="grow" id="searchInput" type="search" placeholder="Search needs… (e.g. iPhone, plumber, laptop)" oninput="renderBoard()">
+          <select id="filterCat" onchange="renderBoard()"><option value="">All categories</option></select>
+          <select id="filterStatus" onchange="renderBoard()">
+            <option value="">All statuses</option><option value="open">Open</option>
+            <option value="offers">Has offers</option><option value="deal">Deal accepted</option><option value="closed">Closed</option>
+          </select>
+          <select id="sortBy" onchange="renderBoard()">
+            <option value="new">Newest first</option><option value="budgetHigh">Budget: high → low</option>
+            <option value="budgetLow">Budget: low → high</option><option value="deadline">Deadline soonest</option>
+            <option value="offers">Most offers</option>
+          </select>
+        </div>
+        <div id="boardList" class="board"></div>
+        <div id="boardEmpty" class="empty" style="display:none">
+          <div class="big">🗂️</div><h4>No needs match</h4>
+          <p>Nothing here yet for this search or filter. Post the first need and sellers can start sending offers.</p>
+          <button class="btn btn-primary" onclick="switchTab('post')">Post a need</button>
+        </div>
+      </div>
+
+      <!-- POST -->
+      <div class="view" id="view-post">
+        <h3 class="vtitle">Post your need</h3>
+        <p class="vsub">Be specific — sellers can only offer well when the need is clear. Posting is free.</p>
+        <form id="needForm" novalidate>
+          <div class="form-grid">
+            <div class="field full" id="f-title">
+              <label for="needTitle">What do you need? *</label>
+              <input id="needTitle" maxlength="90" placeholder="e.g. Used iPhone 13, 128GB, battery health 85%+">
+              <span class="err">Please describe your need (at least 8 characters).</span>
+            </div>
+            <div class="field" id="f-cat">
+              <label for="needCat">Category *</label>
+              <select id="needCat"><option value="">Choose a category…</option></select>
+              <span class="err">Please pick a category.</span>
+            </div>
+            <div class="field" id="f-budget">
+              <label for="needBudget">Your budget (₹) *</label>
+              <input id="needBudget" type="number" min="1" step="1" placeholder="e.g. 32000">
+              <span class="err">Enter a budget greater than ₹0.</span>
+            </div>
+            <div class="field" id="f-deadline">
+              <label for="needDeadline">Needed by *</label>
+              <input id="needDeadline" type="date">
+              <span class="err">Pick a deadline that is today or later.</span>
+            </div>
+            <div class="field">
+              <label for="needLocation">Location (optional)</label>
+              <input id="needLocation" maxlength="60" placeholder="e.g. Guwahati, Assam">
+            </div>
+            <div class="field full">
+              <label for="needDesc">Details (optional)</label>
+              <textarea id="needDesc" maxlength="500" placeholder="Condition, colour, must-haves, delivery preference…"></textarea>
+              <span class="hint"><span id="descCount">0</span>/500 characters</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary" style="padding:13px 26px">Publish need →</button>
+            <button type="button" class="btn" onclick="fillExample()">Fill an example</button>
+          </div>
+          <p class="hint" style="color:var(--faint);font-size:12.5px;margin-top:14px" id="postAuthHint"></p>
+        </form>
+      </div>
+
+      <!-- OFFERS -->
+      <div class="view" id="view-offers">
+        <h3 class="vtitle">Offers &amp; compare</h3>
+        <p class="vsub">Select a need to see every seller offer in one table. Accepting an offer creates a deal and closes the need to new offers.</p>
+        <div class="toolbar">
+          <select class="grow" id="offerNeedSelect" onchange="renderOffers()"></select>
+          <button class="btn btn-primary" id="addOfferBtn" onclick="openOfferModal()">+ Send seller offer</button>
+        </div>
+        <div id="offerSummary"></div>
+        <div id="offersArea"></div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="view" id="view-dashboard">
+        <h3 class="vtitle">Your dashboard</h3>
+        <p class="vsub" id="dashSub">A snapshot of needs, offers and deals stored in this browser.</p>
+        <div class="stats">
+          <div class="stat"><div class="n" id="stNeeds">0</div><div class="l">Needs posted</div></div>
+          <div class="stat"><div class="n orange" id="stOffers">0</div><div class="l">Seller offers</div></div>
+          <div class="stat"><div class="n" id="stDeals">0</div><div class="l">Deals accepted</div></div>
+          <div class="stat"><div class="n orange" id="stSaved">₹0</div><div class="l">Saved vs budget</div></div>
+        </div>
+        <h3 class="vtitle" style="font-size:18px;margin-bottom:14px">Deal status</h3>
+        <div id="dealList"></div>
+        <div id="dealEmpty" class="empty" style="display:none">
+          <div class="big">🤝</div><h4>No deals yet</h4>
+          <p>When you accept a seller offer, the deal appears here with its status so you can track it to completion.</p>
+          <button class="btn btn-primary" onclick="switchTab('offers')">Compare offers</button>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="view" id="view-settings">
+        <h3 class="vtitle">Settings</h3>
+        <p class="vsub">Profile and data controls for this browser demo.</p>
+        <div class="form-grid" style="max-width:680px">
+          <div class="field"><label for="setName">Display name</label><input id="setName" maxlength="40" placeholder="Your name"></div>
+          <div class="field"><label for="setRole">I am mainly a…</label>
+            <select id="setRole"><option value="buyer">Buyer — I post needs</option><option value="seller">Seller — I send offers</option><option value="both">Both</option></select>
+          </div>
+          <div class="field"><label for="setCity">City (optional)</label><input id="setCity" maxlength="60" placeholder="e.g. Guwahati"></div>
+          <div class="field"><label>Account</label><input id="setEmail" disabled placeholder="Not logged in"></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="saveSettings()">Save settings</button>
+          <button class="btn" onclick="exportData()">⬇ Export my data (JSON)</button>
+          <button class="btn" onclick="reseedDemo()">Restore demo data</button>
+          <button class="btn" style="border-color:rgba(255,93,93,.5);color:var(--red)" onclick="clearAllData()">Delete all local data</button>
+        </div>
+        <div class="demo-note" style="margin-top:24px;max-width:680px">Honest note: ye demo account sirf aapke browser me save hota hai (localStorage). No server, no real account, nothing leaves this device. Clearing browser data deletes it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow"><i></i> Pricing</span>
+      <h2>Free for buyers. Fair for sellers.</h2>
+      <p>Planned pricing for launch — nothing is charged in this MVP demo.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan">
+        <h3>Buyer</h3><div class="amount">₹0<small> forever</small></div>
+        <p class="for">For anyone who needs something specific.</p>
+        <ul><li>Unlimited need posts</li><li>Compare all seller offers</li><li>Deal tracking dashboard</li><li>No commission on your deal</li></ul>
+        <button class="btn" onclick="openAuth('signup')">Start free</button>
+      </div>
+      <div class="plan featured">
+        <span class="pop">Most popular</span>
+        <h3>Seller Pro</h3><div class="amount">₹499<small> /month</small></div>
+        <p class="for">For shops and freelancers who want demand, not ads.</p>
+        <ul><li>Unlimited offers on open needs</li><li>Instant alerts for your categories</li><li>Verified seller badge</li><li>Offer analytics &amp; win rate</li></ul>
+        <button class="btn btn-primary" onclick="openAuth('signup')">Join as seller</button>
+      </div>
+      <div class="plan">
+        <h3>Business</h3><div class="amount">₹1,999<small> /month</small></div>
+        <p class="for">For teams sourcing goods and services at volume.</p>
+        <ul><li>Everything in Seller Pro</li><li>Multi-seat team workspace</li><li>Bulk need posting &amp; exports</li><li>Priority support</li></ul>
+        <button class="btn" onclick="openAuth('signup')">Talk to us</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow"><i></i> FAQ</span>
+      <h2>Questions, answered honestly</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="alt" style="text-align:center">
+  <div class="wrap">
+    <h2 style="font-size:clamp(28px,4vw,42px);letter-spacing:-1px;font-weight:900;margin-bottom:14px">Your next purchase shouldn't<br>start with a search bar.</h2>
+    <p style="color:var(--muted);max-width:520px;margin:0 auto 28px">Post what you need, let sellers compete, and pick the offer that wins on price, speed and trust.</p>
+    <a class="btn btn-primary" href="#app" onclick="switchTab('post')" style="padding:15px 30px;font-size:16px;border-radius:14px">Post your first need →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+        <p>The reverse marketplace. Buyers post needs, sellers compete with offers, the best deal wins.</p>
+      </div>
+      <div><h4>Product</h4><ul>
+        <li><a href="#app" onclick="switchTab('board')">Need board</a></li>
+        <li><a href="#app" onclick="switchTab('post')">Post a need</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="#problem">Problem</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li>
+      </ul></div>
+      <div><h4>Honesty</h4><ul>
+        <li><a href="#faq">Demo data policy</a></li><li><a href="#app" onclick="switchTab('settings')">Your local data</a></li>
+      </ul></div>
+    </div>
+    <div class="copy"><span>© 2026 NeedSeek — MVP demo. Sample listings are labelled DEMO.</span><span>Made for buyers first.</span></div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
+  <div class="modal">
+    <button class="close" onclick="closeAuth()" aria-label="Close">✕</button>
+    <h3 id="authTitle">Create your account</h3>
+    <p class="msub">Post needs, send offers and track deals.</p>
+    <div class="demo-note">Honest note: ye demo account sirf aapke browser me save hota hai (localStorage) — koi server account nahi banta, aur password kahin bheja nahi jata.</div>
+    <div class="auth-switch">
+      <button id="tabSignup" class="active" onclick="setAuthMode('signup')">Sign up</button>
+      <button id="tabLogin" onclick="setAuthMode('login')">Log in</button>
+    </div>
+    <form id="authForm" class="stack" novalidate>
+      <div class="field" id="f-authName"><label for="authName">Your name</label><input id="authName" maxlength="40" placeholder="e.g. Pankach Ray" autocomplete="name"><span class="err">Please enter your name.</span></div>
+      <div class="field" id="f-authEmail"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"><span class="err">Enter a valid email address.</span></div>
+      <div class="field" id="f-authPass"><label for="authPass">Password</label><input id="authPass" type="password" placeholder="At least 6 characters" autocomplete="current-password"><span class="err">Password must be at least 6 characters.</span></div>
+      <button type="submit" class="btn btn-primary" id="authSubmit" style="padding:13px">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- OFFER MODAL -->
+<div class="overlay" id="offerOverlay" onclick="if(event.target===this)closeOfferModal()">
+  <div class="modal">
+    <button class="close" onclick="closeOfferModal()" aria-label="Close">✕</button>
+    <h3>Send a seller offer</h3>
+    <p class="msub" id="offerForText">For this need</p>
+    <form id="offerForm" class="stack" novalidate>
+      <div class="field" id="f-seller"><label for="offerSeller">Seller / shop name *</label><input id="offerSeller" maxlength="50" placeholder="e.g. City Electronics"><span class="err">Enter the seller name.</span></div>
+      <div class="form-grid">
+        <div class="field" id="f-price"><label for="offerPrice">Your price (₹) *</label><input id="offerPrice" type="number" min="1" placeholder="e.g. 29500"><span class="err">Enter a price above ₹0.</span></div>
+        <div class="field" id="f-days"><label for="offerDays">Delivery in (days) *</label><input id="offerDays" type="number" min="0" max="90" placeholder="e.g. 2"><span class="err">0–90 days.</span></div>
+      </div>
+      <div class="field"><label for="offerNote">Note to buyer (optional)</label><textarea id="offerNote" maxlength="300" placeholder="Condition, warranty, what's included…"></textarea></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px">Send offer →</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= NeedSeek MVP — all state in localStorage ================= */
+var LS = { needs:"needseek_needs_v1", offers:"needseek_offers_v1", user:"needseek_user_v1", settings:"needseek_settings_v1" };
+var CATEGORIES = ["Electronics","Home & Living","Vehicles","Services","Fashion","Jobs & Freelance","Education","Health","Other"];
+var FAQS = [
+  ["How is NeedSeek different from a normal marketplace?","Normal marketplaces start with seller listings — you search and filter. NeedSeek starts with your need: you post what you want, your budget and deadline, and sellers come to you with offers you compare side by side."],
+  ["Does it cost anything to post a need?","No. Posting needs and comparing offers is free for buyers, with no commission on your deal. Sellers can use a paid plan for unlimited offers and alerts (planned pricing shown above; nothing is charged in this demo)."],
+  ["Is the data on this page real?","Sample listings are clearly labelled DEMO and are not real users, sellers or prices. Anything you post yourself is stored only in your browser via localStorage — there is no server behind this MVP demo yet."],
+  ["What happens when I accept an offer?","The need closes to new offers, a deal is created, and its status moves from Confirmed → In progress → Completed in your dashboard. In the full product this is where payment protection and chat would live."],
+  ["Can sellers see my budget?","Yes — your budget is the anchor that makes offers realistic. Sellers compete below or near it on price, delivery speed and extras like warranty. You always choose; nothing is auto-accepted."],
+  ["Where is my account stored?","Honest note: ye demo account sirf aapke browser me save hota hai (localStorage). No server account is created and your password is never sent anywhere. You can export or delete everything from Settings."]
+];
+
+function $(id){ return document.getElementById(id); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function inr(n){ return "₹" + Number(n||0).toLocaleString("en-IN"); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function load(key, fallback){
+  try{ var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch(e){ console.warn("NeedSeek storage read failed", e); return fallback; }
+}
+function save(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch(e){ toast("Could not save — browser storage may be full or blocked.", "error"); return false; }
+}
+var toastTimer = null;
+function toast(msg, type){
+  var t = $("toast"); t.textContent = msg; t.className = "show " + (type||"");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.className = ""; }, 3400);
+}
+
+/* ---------- state ---------- */
+var needs = load(LS.needs, null);
+var offers = load(LS.offers, null);
+var currentUser = load(LS.user, null);
+var settings = load(LS.settings, { name:"", role:"buyer", city:"" });
+var authMode = "signup";
+var offerTargetNeedId = null;
+
+function demoSeed(){
+  var now = Date.now(), day = 86400000;
+  var n = [
+    {id:"demo1",title:"Used iPhone 13, 128GB, battery health 85%+",category:"Electronics",budget:32000,deadline:new Date(now+3*day).toISOString().slice(0,10),location:"Guwahati",desc:"Any colour. Box and charger preferred. No screen cracks.",poster:"Demo Buyer",demo:true,status:"open",createdAt:now-5*3600000},
+    {id:"demo2",title:"Plumber for bathroom leakage repair — urgent",category:"Services",budget:1500,deadline:new Date(now+1*day).toISOString().slice(0,10),location:"Bongaigaon",desc:"Leakage under sink, water pooling. Same-day visit needed.",poster:"Demo Buyer",demo:true,status:"open",createdAt:now-9*3600000},
+    {id:"demo3",title:"Study table + chair combo for student room",category:"Home & Living",budget:6000,deadline:new Date(now+7*day).toISOString().slice(0,10),location:"Chirang",desc:"Wooden or engineered wood, delivery to home.",poster:"Demo Buyer",demo:true,status:"open",createdAt:now-26*3600000},
+    {id:"demo4",title:"Logo + brand kit for a small cloud kitchen",category:"Jobs & Freelance",budget:5000,deadline:new Date(now+5*day).toISOString().slice(0,10),location:"Remote",desc:"Logo, colour palette, menu template. 2 revision rounds.",poster:"Demo Buyer",demo:true,status:"open",createdAt:now-50*3600000}
+  ];
+  var o = [
+    {id:"do1",needId:"demo1",seller:"Demo Seller A",price:29500,days:1,note:"Battery 89%, 6-month shop warranty.",demo:true,status:"pending",createdAt:now-4*3600000},
+    {id:"do2",needId:"demo1",seller:"Demo Seller B",price:30800,days:2,note:"With box + original charger.",demo:true,status:"pending",createdAt:now-3*3600000},
+    {id:"do3",needId:"demo1",seller:"Demo Seller C",price:31200,days:0,note:"Same-day pickup, bill available.",demo:true,status:"pending",createdAt:now-2*3600000},
+    {id:"do4",needId:"demo2",seller:"Demo Plumber",price:1200,days:0,note:"Can visit today evening, parts extra.",demo:true,status:"pending",createdAt:now-6*3600000},
+    {id:"do5",needId:"demo4",seller:"Demo Designer",price:4500,days:3,note:"3 concepts, source files included.",demo:true,status:"pending",createdAt:now-30*3600000}
+  ];
+  return { needs:n, offers:o };
+}
+if(!Array.isArray(needs) || !Array.isArray(offers)){
+  var seed = demoSeed(); needs = seed.needs; offers = seed.offers;
+  save(LS.needs, needs); save(LS.offers, offers);
+}
+function persist(){ save(LS.needs, needs); save(LS.offers, offers); }
+function offersFor(needId){ return offers.filter(function(o){ return o.needId === needId; }); }
+function needById(id){ return needs.find(function(n){ return n.id === id; }); }
+function needStatus(n){
+  if(n.status === "deal") return "deal";
+  if(n.status === "closed") return "closed";
+  return offersFor(n.id).length ? "offers" : "open";
+}
+function statusLabel(s){ return {open:"Open",offers:"Has offers",deal:"Deal accepted",closed:"Closed"}[s] || s; }
+function daysLeft(deadline){
+  var d = Math.ceil((new Date(deadline+"T23:59:59") - Date.now()) / 86400000);
+  if(d < 0) return "overdue";
+  if(d === 0) return "today";
+  if(d === 1) return "tomorrow";
+  return "in " + d + " days";
+}
+function timeAgo(ts){
+  var h = Math.floor((Date.now()-ts)/3600000);
+  if(h < 1) return "just now";
+  if(h < 24) return h + "h ago";
+  return Math.floor(h/24) + "d ago";
+}
+
+/* ---------- tabs ---------- */
+function switchTab(name){
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("active", t.dataset.tab === name); });
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + name); });
+  if(name === "board") renderBoard();
+  if(name === "offers") renderOffers();
+  if(name === "dashboard") renderDashboard();
+  if(name === "settings") renderSettings();
+}
+
+/* ---------- board ---------- */
+function renderBoard(){
+  var q = ($("searchInput").value || "").toLowerCase().trim();
+  var cat = $("filterCat").value, st = $("filterStatus").value, sort = $("sortBy").value;
+  var list = needs.filter(function(n){
+    if(cat && n.category !== cat) return false;
+    if(st && needStatus(n) !== st) return false;
+    if(q && (n.title+" "+n.category+" "+(n.location||"")+" "+(n.desc||"")).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  list.sort(function(a,b){
+    if(sort === "budgetHigh") return b.budget - a.budget;
+    if(sort === "budgetLow") return a.budget - b.budget;
+    if(sort === "deadline") return a.deadline < b.deadline ? -1 : 1;
+    if(sort === "offers") return offersFor(b.id).length - offersFor(a.id).length;
+    return b.createdAt - a.createdAt;
+  });
+  $("countBoard").textContent = needs.length;
+  $("countOffers").textContent = offers.length;
+  $("boardEmpty").style.display = list.length ? "none" : "block";
+  $("boardList").innerHTML = list.map(function(n){
+    var s = needStatus(n), oc = offersFor(n.id).length;
+    var best = oc ? Math.min.apply(null, offersFor(n.id).map(function(o){return o.price;})) : null;
+    return '<article class="need-card">' +
+      '<div class="need-top"><span class="chip cat">' + esc(n.category) + '</span>' +
+      (n.demo ? '<span class="tag tag-demo">Demo</span>' : '') +
+      '<span class="status ' + s + '">' + statusLabel(s) + '</span></div>' +
+      '<h4>' + esc(n.title) + '</h4>' +
+      (n.desc ? '<p class="desc">' + esc(n.desc) + '</p>' : '') +
+      '<div class="need-meta"><span class="budget">' + inr(n.budget) + '</span>' +
+      '<span>⏰ <b>' + daysLeft(n.deadline) + '</b></span>' +
+      (n.location ? '<span>📍 ' + esc(n.location) + '</span>' : '') +
+      '<span>💬 <b>' + oc + '</b> offer' + (oc===1?"":"s") + (best ? ' · best ' + inr(best) : '') + '</span>' +
+      '<span>' + timeAgo(n.createdAt) + ' · ' + esc(n.poster || "Buyer") + '</span></div>' +
+      '<div class="need-actions">' +
+      '<button class="btn btn-sm" onclick="viewOffers(\'' + n.id + '\')">Compare offers</button>' +
+      (s === "deal" || s === "closed"
+        ? '<button class="btn btn-sm" disabled>Offers closed</button>'
+        : '<button class="btn btn-sm btn-primary" onclick="openOfferModal(\'' + n.id + '\')">Send offer</button>') +
+      '</div></article>';
+  }).join("");
+}
+function viewOffers(needId){
+  switchTab("offers");
+  $("offerNeedSelect").value = needId;
+  renderOffers();
+  document.getElementById("app").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- post need ---------- */
+function setInvalid(fieldId, bad){ $(fieldId).classList.toggle("invalid", !!bad); return !bad; }
+function fillExample(){
+  $("needTitle").value = "Second-hand Activa scooter, 2021 or newer";
+  $("needCat").value = "Vehicles";
+  $("needBudget").value = 55000;
+  $("needDeadline").value = new Date(Date.now()+6*86400000).toISOString().slice(0,10);
+  $("needLocation").value = "Guwahati";
+  $("needDesc").value = "Single owner preferred, RC transfer included, service record a plus.";
+  updateDescCount();
+  toast("Example filled — edit anything, then publish.");
+}
+function updateDescCount(){ $("descCount").textContent = $("needDesc").value.length; }
+
+$("needForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var title = $("needTitle").value.trim();
+  var cat = $("needCat").value;
+  var budget = Number($("needBudget").value);
+  var deadline = $("needDeadline").value;
+  var today = new Date().toISOString().slice(0,10);
+  var ok = true;
+  ok = setInvalid("f-title", title.length < 8) && ok;
+  ok = setInvalid("f-cat", !cat) && ok;
+  ok = setInvalid("f-budget", !(budget > 0)) && ok;
+  ok = setInvalid("f-deadline", !deadline || deadline < today) && ok;
+  if(!ok){ toast("Please fix the highlighted fields.", "error"); return; }
+  var need = {
+    id: uid(), title: title, category: cat, budget: Math.round(budget), deadline: deadline,
+    location: $("needLocation").value.trim(), desc: $("needDesc").value.trim(),
+    poster: currentUser ? currentUser.name : (settings.name || "Guest buyer"),
+    demo: false, status: "open", createdAt: Date.now()
+  };
+  needs.unshift(need); persist();
+  e.target.reset(); updateDescCount();
+  toast("Need published on the board 🎉 Sellers can now send offers.", "success");
+  switchTab("board");
+});
+
+/* ---------- offers ---------- */
+function renderOfferSelect(keepId){
+  var sel = $("offerNeedSelect");
+  var prev = keepId || sel.value;
+  sel.innerHTML = needs.length
+    ? needs.map(function(n){
+        return '<option value="' + n.id + '">' + esc(n.title) + ' — budget ' + inr(n.budget) + ' (' + offersFor(n.id).length + ' offers)</option>';
+      }).join("")
+    : '<option value="">No needs yet — post one first</option>';
+  if(prev && needById(prev)) sel.value = prev;
+}
+function renderOffers(){
+  renderOfferSelect();
+  var need = needById($("offerNeedSelect").value);
+  var area = $("offersArea"), summary = $("offerSummary");
+  $("countOffers").textContent = offers.length;
+  if(!need){
+    summary.innerHTML = "";
+    area.innerHTML = '<div class="empty"><div class="big">📭</div><h4>No needs yet</h4><p>Post a need first — seller offers will land here for comparison.</p><button class="btn btn-primary" onclick="switchTab(\'post\')">Post a need</button></div>';
+    $("addOfferBtn").disabled = true;
+    return;
+  }
+  var s = needStatus(need);
+  $("addOfferBtn").disabled = (s === "deal" || s === "closed");
+  summary.innerHTML = '<div class="deal-row"><div class="grow"><b>' + esc(need.title) + (need.demo ? ' <span class="tag tag-demo">Demo</span>' : '') + '</b>' +
+    '<small>' + esc(need.category) + (need.location ? ' · 📍 ' + esc(need.location) : '') + ' · needed ' + daysLeft(need.deadline) + ' (' + esc(need.deadline) + ')</small></div>' +
+    '<div style="text-align:right"><small style="color:var(--muted)">Buyer budget</small><div style="font-size:22px;font-weight:900;color:var(--orange2)">' + inr(need.budget) + '</div></div>' +
+    '<span class="status ' + s + '">' + statusLabel(s) + '</span></div>';
+
+  var list = offersFor(need.id).slice().sort(function(a,b){ return a.price - b.price || a.days - b.days; });
+  if(!list.length){
+    area.innerHTML = '<div class="empty"><div class="big">💬</div><h4>No offers yet for this need</h4><p>Sellers have not responded yet. Are you a seller? Be the first to send an offer.</p><button class="btn btn-primary" onclick="openOfferModal(\'' + need.id + '\')">Send the first offer</button></div>';
+    return;
+  }
+  var bestId = list[0].id;
+  var rows = list.map(function(o){
+    var diff = need.budget - o.price;
+    var diffTxt = diff >= 0
+      ? '<span style="color:var(--green);font-weight:800">' + inr(diff) + ' under budget</span>'
+      : '<span style="color:var(--red);font-weight:800">' + inr(-diff) + ' over budget</span>';
+    var action;
+    if(o.status === "accepted") action = '<span class="status deal">✓ Accepted</span>';
+    else if(s === "deal" || s === "closed") action = '<span class="status closed">Not selected</span>';
+    else action = '<button class="btn btn-sm btn-primary" onclick="acceptOffer(\'' + o.id + '\')">Accept offer</button>';
+    return '<tr' + (o.id === bestId && o.status !== "accepted" ? ' class="best-row"' : '') + '>' +
+      '<td><span class="seller">' + esc(o.seller) + '</span>' + (o.demo ? ' <span class="tag tag-demo">Demo</span>' : '') +
+      (o.id === bestId ? ' <span class="tag tag-best">Lowest price</span>' : '') +
+      (o.note ? '<div class="sub">' + esc(o.note) + '</div>' : '') + '</td>' +
+      '<td><span class="amt">' + inr(o.price) + '</span><div class="sub">' + diffTxt + '</div></td>' +
+      '<td>' + (o.days === 0 ? "Same day" : o.days + " day" + (o.days===1?"":"s")) + '</td>' +
+      '<td class="sub">' + timeAgo(o.createdAt) + '</td>' +
+      '<td>' + action + '</td></tr>';
+  }).join("");
+  area.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Seller</th><th>Price</th><th>Delivery</th><th>Sent</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p style="color:var(--faint);font-size:12.5px;margin-top:12px">Sorted by price. Lowest price is highlighted — but check delivery time and notes before accepting.</p>';
+}
+function openOfferModal(needId){
+  var id = needId || $("offerNeedSelect").value;
+  var need = needById(id);
+  if(!need){ toast("Post a need first, then sellers can send offers.", "error"); switchTab("post"); return; }
+  if(needStatus(need) === "deal" || needStatus(need) === "closed"){ toast("This need is closed to new offers.", "error"); return; }
+  offerTargetNeedId = id;
+  $("offerForText").textContent = "For: " + need.title + " · budget " + inr(need.budget);
+  if(settings.name && settings.role !== "buyer") $("offerSeller").value = settings.name;
+  $("offerOverlay").classList.add("show");
+  setTimeout(function(){ $("offerSeller").focus(); }, 60);
+}
+function closeOfferModal(){ $("offerOverlay").classList.remove("show"); }
+$("offerForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var need = needById(offerTargetNeedId);
+  if(!need){ toast("That need no longer exists.", "error"); closeOfferModal(); return; }
+  var seller = $("offerSeller").value.trim();
+  var price = Number($("offerPrice").value);
+  var days = Number($("offerDays").value);
+  var ok = true;
+  ok = setInvalid("f-seller", seller.length < 2) && ok;
+  ok = setInvalid("f-price", !(price > 0)) && ok;
+  ok = setInvalid("f-days", $("offerDays").value === "" || days < 0 || days > 90) && ok;
+  if(!ok){ toast("Please fix the highlighted fields.", "error"); return; }
+  offers.push({ id: uid(), needId: need.id, seller: seller, price: Math.round(price), days: Math.round(days),
+    note: $("offerNote").value.trim(), demo: false, status: "pending", createdAt: Date.now() });
+  persist(); e.target.reset(); closeOfferModal();
+  toast("Offer sent to the buyer 💬", "success");
+  viewOffers(need.id);
+});
+function acceptOffer(offerId){
+  var offer = offers.find(function(o){ return o.id === offerId; });
+  if(!offer) return;
+  var need = needById(offer.needId);
+  if(!need || needStatus(need) === "deal") return;
+  if(!confirm("Accept " + offer.seller + "'s offer of " + inr(offer.price) + " for \"" + need.title + "\"?\n\nThe need will close to new offers and a deal will be created.")) return;
+  offers.forEach(function(o){ if(o.needId === need.id) o.status = (o.id === offerId ? "accepted" : "rejected"); });
+  need.status = "deal"; need.acceptedOfferId = offerId; need.dealStage = "confirmed"; need.dealAt = Date.now();
+  persist();
+  toast("Deal confirmed 🤝 Track it in your dashboard.", "success");
+  renderOffers(); renderBoard();
+}
+
+/* ---------- dashboard ---------- */
+function renderDashboard(){
+  var accepted = offers.filter(function(o){ return o.status === "accepted"; });
+  var saved = accepted.reduce(function(sum, o){
+    var n = needById(o.needId); return sum + (n ? Math.max(0, n.budget - o.price) : 0);
+  }, 0);
+  $("stNeeds").textContent = needs.length;
+  $("stOffers").textContent = offers.length;
+  $("stDeals").textContent = accepted.length;
+  $("stSaved").textContent = inr(saved);
+  $("dashSub").textContent = currentUser
+    ? "Welcome back, " + currentUser.name + " — here is everything happening in this browser."
+    : "A snapshot of needs, offers and deals stored in this browser. Log in to personalise it.";
+  var deals = needs.filter(function(n){ return n.status === "deal"; });
+  $("dealEmpty").style.display = deals.length ? "none" : "block";
+  var stages = { confirmed:["Confirmed",33,"Mark in progress","inprogress"], inprogress:["In progress",66,"Mark completed","completed"], completed:["Completed ✓",100,null,null] };
+  $("dealList").innerHTML = deals.map(function(n){
+    var o = offers.find(function(x){ return x.id === n.acceptedOfferId; });
+    var st = stages[n.dealStage || "confirmed"];
+    return '<div class="deal-row"><div class="grow"><b>' + esc(n.title) + (n.demo ? ' <span class="tag tag-demo">Demo</span>' : '') + '</b>' +
+      '<small>Seller: ' + esc(o ? o.seller : "—") + ' · ' + inr(o ? o.price : 0) + ' vs budget ' + inr(n.budget) +
+      ' · delivery ' + (o && o.days === 0 ? "same day" : (o ? o.days + " days" : "—")) + '</small>' +
+      '<div class="progress"><i style="width:' + st[1] + '%"></i></div></div>' +
+      '<span class="status deal">' + st[0] + '</span>' +
+      (st[2] ? '<button class="btn btn-sm" onclick="advanceDeal(\'' + n.id + '\',\'' + st[3] + '\')">' + st[2] + '</button>' : '') +
+      '</div>';
+  }).join("");
+}
+function advanceDeal(needId, stage){
+  var n = needById(needId); if(!n) return;
+  n.dealStage = stage; persist(); renderDashboard();
+  toast(stage === "completed" ? "Deal completed 🎉" : "Deal moved to in progress.", "success");
+}
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  $("setName").value = settings.name || (currentUser ? currentUser.name : "");
+  $("setRole").value = settings.role || "buyer";
+  $("setCity").value = settings.city || "";
+  $("setEmail").value = currentUser ? currentUser.email : "";
+  $("setEmail").placeholder = currentUser ? "" : "Not logged in";
+}
+function saveSettings(){
+  settings = { name: $("setName").value.trim(), role: $("setRole").value, city: $("setCity").value.trim() };
+  if(save(LS.settings, settings)) toast("Settings saved ✓", "success");
+  if(currentUser && settings.name){ currentUser.name = settings.name; save(LS.user, currentUser); renderAuth(); }
+}
+function exportData(){
+  try{
+    var blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), needs:needs, offers:offers, settings:settings }, null, 2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "needseek-data.json"; a.click();
+    URL.revokeObjectURL(a.href);
+    toast("Data exported ⬇", "success");
+  }catch(e){ toast("Export failed in this browser.", "error"); }
+}
+function reseedDemo(){
+  if(!confirm("Restore the labelled DEMO sample data? Your own posts will be replaced.")) return;
+  var seed = demoSeed(); needs = seed.needs; offers = seed.offers; persist();
+  renderBoard(); renderOffers(); renderDashboard();
+  toast("Demo data restored.", "success");
+}
+function clearAllData(){
+  if(!confirm("Delete ALL NeedSeek data from this browser (needs, offers, account, settings)? This cannot be undone.")) return;
+  Object.keys(LS).forEach(function(k){ localStorage.removeItem(LS[k]); });
+  needs = []; offers = []; currentUser = null; settings = { name:"", role:"buyer", city:"" };
+  persist(); renderAuth(); renderBoard(); renderOffers(); renderDashboard(); renderSettings();
+  toast("All local data deleted. Board is empty — post the first need!", "success");
+  switchTab("board");
+}
+
+/* ---------- auth (demo, localStorage only) ---------- */
+function openAuth(mode){ setAuthMode(mode || "signup"); $("authOverlay").classList.add("show"); }
+function closeAuth(){ $("authOverlay").classList.remove("show"); }
+function setAuthMode(mode){
+  authMode = mode;
+  $("tabSignup").classList.toggle("active", mode === "signup");
+  $("tabLogin").classList.toggle("active", mode === "login");
+  $("f-authName").style.display = mode === "signup" ? "flex" : "none";
+  $("authTitle").textContent = mode === "signup" ? "Create your account" : "Welcome back";
+  $("authSubmit").textContent = mode === "signup" ? "Create account" : "Log in";
+}
+$("authForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("authName").value.trim();
+  var email = $("authEmail").value.trim().toLowerCase();
+  var pass = $("authPass").value;
+  var ok = true;
+  if(authMode === "signup") ok = setInvalid("f-authName", name.length < 2) && ok;
+  ok = setInvalid("f-authEmail", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+  ok = setInvalid("f-authPass", pass.length < 6) && ok;
+  if(!ok){ toast("Please fix the highlighted fields.", "error"); return; }
+  var accounts = load("needseek_accounts_v1", {});
+  if(authMode === "signup"){
+    if(accounts[email]){ toast("An account with this email already exists in this browser — try logging in.", "error"); setAuthMode("login"); return; }
+    accounts[email] = { name: name, pass: pass, createdAt: Date.now() };
+    if(!save("needseek_accounts_v1", accounts)) return;
+    currentUser = { name: name, email: email };
+    toast("Welcome to NeedSeek, " + name + " 🎉", "success");
+  } else {
+    var acc = accounts[email];
+    if(!acc){ toast("No account found for this email in this browser. Sign up first.", "error"); return; }
+    if(acc.pass !== pass){ toast("Wrong password for this demo account.", "error"); return; }
+    currentUser = { name: acc.name, email: email };
+    toast("Welcome back, " + acc.name + " 👋", "success");
+  }
+  save(LS.user, currentUser);
+  settings.name = currentUser.name; save(LS.settings, settings);
+  e.target.reset(); closeAuth(); renderAuth();
+});
+function logout(){
+  currentUser = null; localStorage.removeItem(LS.user); renderAuth();
+  toast("Logged out. Your board data stays in this browser.");
+}
+function renderAuth(){
+  var logged = !!currentUser;
+  $("userChip").style.display = logged ? "inline-flex" : "none";
+  $("loginBtn").style.display = logged ? "none" : "";
+  $("signupBtn").style.display = logged ? "none" : "";
+  $("logoutBtn").style.display = logged ? "" : "none";
+  if(logged){
+    $("userName").textContent = currentUser.name;
+    $("userAvatar").textContent = currentUser.name.charAt(0).toUpperCase();
+  }
+  $("postAuthHint").textContent = logged
+    ? "Posting as " + currentUser.name + "."
+    : "You can post as a guest, or create a free demo account (saved only in this browser) so your name appears on the board.";
+}
+
+/* ---------- FAQ ---------- */
+$("faqList").innerHTML = FAQS.map(function(f, i){
+  return '<div class="faq-item' + (i===0 ? " open" : "") + '"><button class="faq-q" onclick="this.parentElement.classList.toggle(\'open\')">' +
+    esc(f[0]) + '<span class="chev">▾</span></button><div class="faq-a">' + esc(f[1]) + '</div></div>';
+}).join("");
+
+/* ---------- init ---------- */
+(function init(){
+  var catOpts = CATEGORIES.map(function(c){ return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join("");
+  $("needCat").innerHTML = '<option value="">Choose a category…</option>' + catOpts;
+  $("filterCat").innerHTML = '<option value="">All categories</option>' + catOpts;
+  $("needDeadline").min = new Date().toISOString().slice(0,10);
+  $("needDesc").addEventListener("input", updateDescCount);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeAuth(); closeOfferModal(); }
+  });
+  renderAuth(); renderBoard(); renderOffers(); renderDashboard(); renderSettings();
+})();
+</script>
+</body>
+</html>
