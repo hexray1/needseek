@@ -50,7 +50,7 @@ function timeAgo(ts){var s=Math.floor((Date.now()-ts)/1000);if(s<60)return "just
 /* ---------- landing / shared nav ---------- */
 function initNav(){
   var u=currentUser(),r=$("navAuth");
-  if(r&&u){r.innerHTML='<a class="btn btn-ghost btn-sm" href="dashboard.html">Dashboard</a><a class="btn btn-primary btn-sm" href="dashboard.html">'+esc(u.name.split(" ")[0])+' →</a>';}
+  if(r&&u){r.innerHTML='<a class="btn btn-ghost btn-sm" href="dashboard.html">Dashboard</a><a class="btn btn-primary btn-sm" href="dashboard.html">'+esc(u.name.split(" ")[0])+' →</a><button class="burger" onclick="document.getElementById(\'mainNav\').classList.toggle(\'open\')" aria-label="Menu">☰</button>';}
   document.querySelectorAll(".faq-q").forEach(function(b){b.addEventListener("click",function(){b.parentElement.classList.toggle("open");});});
 }
 
@@ -252,7 +252,7 @@ function initDashboard(){
   $("needForm").addEventListener("submit",submitNeed);
   $("offerForm").addEventListener("submit",submitOffer);
   $("needDesc").addEventListener("input",updateDescCount);
-  var tab=(location.hash||"").replace("#","");
+  var tab=(location.hash||"").replace("#","").replace(/^view-/,"");
   switchTab(["board","post","offers","deals","activity"].indexOf(tab)>-1?tab:"board");
 }
 
@@ -286,6 +286,23 @@ function initSettings(){
   });
 }
 
+
+/* ---------- contact (demo form, nothing sent) ---------- */
+function initContact(){
+  var f=$("contactForm"); if(!f)return;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("cName").value.trim(),email=$("cEmail").value.trim(),msg=$("cMsg").value.trim();
+    var ok=setInvalid("f-cName",name.length<2)&setInvalid("f-cEmail",!validEmail(email))&setInvalid("f-cMsg",msg.length<10);
+    if(!ok)return;
+    var msgs=load("needseek_contact_v1",[]);
+    msgs.unshift({name:name,email:email,topic:$("cTopic").value,message:msg,ts:Date.now()});
+    save("needseek_contact_v1",msgs.slice(0,20));
+    f.reset();
+    toast("Saved in this browser ✓ Demo form — nothing was sent yet.");
+  });
+}
+
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded",function(){
   var page=document.body.getAttribute("data-page");
@@ -294,4 +311,5 @@ document.addEventListener("DOMContentLoaded",function(){
   if(page==="login")initLogin();
   if(page==="dashboard")initDashboard();
   if(page==="settings")initSettings();
+  if(page==="contact")initContact();
 });
