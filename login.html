@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — NeedSeek</title><meta name="description" content="Log in to your NeedSeek demo account, or enter as a demo guest.">
+<link rel="stylesheet" href="styles.css"></head>
+<body data-page="login">
+<header><div class="nav">
+<a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+<nav id="mainNav"><a href="index.html#how">How it works</a><a href="pricing.html">Pricing</a><a href="index.html#faq">FAQ</a></nav>
+<div class="nav-right"><a class="btn btn-ghost btn-sm" href="login.html">Log in</a><a class="btn btn-primary btn-sm" href="signup.html">Sign up</a><button class="burger" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menu">☰</button></div>
+</div></header>
+<main class="auth-page"><div class="auth-card">
+<a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+<h1>Welcome back</h1><p class="sub">Log in to your need board, offers and deals.</p>
+<div class="auth-switch"><a href="signup.html">Sign up</a><a class="active" href="login.html">Log in</a></div>
+<div class="demo-note">Honest demo note: ye account sirf isi browser me save hai (localStorage) — koi server login nahi hota. Dusre browser/device par ye account nahi milega. Bas try karna hai to neeche <b>Demo guest</b> se seedha andar jao.</div>
+<form id="loginForm" class="stack" novalidate>
+<div class="field" id="f-liEmail"><label for="liEmail">Email</label><input id="liEmail" type="email" placeholder="you@example.com" autocomplete="email"><span class="err">Enter a valid email address.</span></div>
+<div class="field" id="f-liPass"><label for="liPass">Password</label><input id="liPass" type="password" placeholder="Your demo password" autocomplete="current-password"><span class="err">Password must be at least 6 characters.</span></div>
+<button type="submit" class="btn btn-primary" style="padding:14px;width:100%">Log in →</button>
+<div class="divider">OR</div>
+<button type="button" id="guestBtn" class="btn" style="padding:14px;width:100%">👀 Continue as demo guest</button>
+</form>
+<p class="auth-alt">New to NeedSeek? <a href="signup.html">Create a free account</a></p>
+<p class="auth-alt" style="font-size:13px"><a href="index.html">← Back to home</a></p>
+</div></main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
