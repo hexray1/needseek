@@ -2,12 +2,15 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard — NeedSeek</title><meta name="description" content="Your NeedSeek dashboard: need board, seller offers, comparison, deals and activity.">
-<link rel="stylesheet" href="styles.css"></head>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a00'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E"></head>
 <body data-page="dashboard">
 <div class="dash">
 <aside class="sidebar">
 <a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
-<button class="side-link active" data-tab="board" onclick="switchTab('board')">📌 Need board<span class="count" id="countBoard">0</span></button>
+<button class="side-link active" data-tab="board" onclick="switchTab('board')">📊 Dashboard</button>
+<div class="side-label">Tool</div>
+<button class="side-link" data-tab="board" onclick="switchTab('board')">📌 Need board<span class="count" id="countBoard">0</span></button>
 <button class="side-link" data-tab="post" onclick="switchTab('post')">➕ Post a need</button>
 <button class="side-link" data-tab="offers" onclick="switchTab('offers')">⚖️ Offers &amp; compare<span class="count" id="countOffers">0</span></button>
 <button class="side-link" data-tab="deals" onclick="switchTab('deals')">🤝 Deals</button>
