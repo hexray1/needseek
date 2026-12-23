@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — NeedSeek</title><meta name="description" content="Create your free NeedSeek demo account and post your first need.">
+<link rel="stylesheet" href="styles.css"></head>
+<body data-page="signup">
+<header><div class="nav">
+<a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+<nav id="mainNav"><a href="index.html#how">How it works</a><a href="pricing.html">Pricing</a><a href="index.html#faq">FAQ</a></nav>
+<div class="nav-right"><a class="btn btn-ghost btn-sm" href="login.html">Log in</a><a class="btn btn-primary btn-sm" href="signup.html">Sign up</a><button class="burger" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menu">☰</button></div>
+</div></header>
+<main class="auth-page"><div class="auth-card">
+<a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+<h1>Create your account</h1><p class="sub">Post needs, compare seller offers and track deals — free for buyers.</p>
+<div class="auth-switch"><a class="active" href="signup.html">Sign up</a><a href="login.html">Log in</a></div>
+<div class="demo-note">Honest note: ye demo account sirf aapke browser me save hota hai (localStorage) — koi server account nahi banta, aur password kahin bheja nahi jata. <b>Real password mat use karo</b> — demo ke liye alag simple password rakho (browser me sirf uska hash save hota hai).</div>
+<form id="signupForm" class="stack" novalidate>
+<div class="field" id="f-suName"><label for="suName">Your name</label><input id="suName" maxlength="40" placeholder="e.g. Pankach Ray" autocomplete="name"><span class="err">Please enter your name.</span></div>
+<div class="field" id="f-suEmail"><label for="suEmail">Email</label><input id="suEmail" type="email" placeholder="you@example.com" autocomplete="email"><span class="err">Enter a valid email address.</span></div>
+<div class="field" id="f-suPass"><label for="suPass">Password</label><input id="suPass" type="password" placeholder="At least 6 characters" autocomplete="new-password"><span class="err">Password must be at least 6 characters.</span></div>
+<button type="submit" class="btn btn-primary" style="padding:14px;width:100%">Create account →</button>
+</form>
+<p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+<p class="auth-alt" style="font-size:13px"><a href="index.html">← Back to home</a></p>
+</div></main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
