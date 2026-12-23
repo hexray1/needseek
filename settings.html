@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — NeedSeek</title><meta name="description" content="Your NeedSeek profile and local data controls.">
+<link rel="stylesheet" href="styles.css"></head>
+<body data-page="settings">
+<div class="dash">
+<aside class="sidebar">
+<a class="logo" href="index.html"><span class="logo-mark">◎</span>Need<span>Seek</span></a>
+<a class="side-link" href="dashboard.html#board">📌 Need board</a>
+<a class="side-link" href="dashboard.html#post">➕ Post a need</a>
+<a class="side-link" href="dashboard.html#offers">⚖️ Offers &amp; compare</a>
+<a class="side-link" href="dashboard.html#deals">🤝 Deals</a>
+<a class="side-link" href="dashboard.html#activity">🕘 Activity</a>
+<a class="side-link" href="pricing.html">💳 Pricing</a>
+<a class="side-link active" href="settings.html">⚙️ Settings</a>
+<div class="spacer"></div>
+<button class="side-link" onclick="logout()">🚪 Log out</button>
+</aside>
+<main class="main">
+<div class="topbar"><div><h1>Settings</h1><p>Profile and data controls for this browser demo.</p></div>
+<div class="right"><a class="btn btn-sm" href="dashboard.html">← Dashboard</a><button class="btn btn-sm" onclick="logout()">Log out</button></div></div>
+
+<div class="panel" style="max-width:760px;margin-bottom:20px">
+<h3 class="vtitle">Profile</h3><p class="vsub">How you appear when you post needs and send offers.</p>
+<div class="form-grid">
+<div class="field"><label for="setName">Display name</label><input id="setName" maxlength="40" placeholder="Your name"></div>
+<div class="field"><label for="setRole">I am mainly a…</label>
+<select id="setRole"><option value="buyer">Buyer — I post needs</option><option value="seller">Seller — I send offers</option><option value="both">Both</option></select></div>
+<div class="field"><label for="setCity">City (optional)</label><input id="setCity" maxlength="60" placeholder="e.g. Guwahati"></div>
+<div class="field"><label>Account</label><input id="setEmail" disabled placeholder="Not logged in"></div>
+</div>
+<div style="margin-top:22px"><button class="btn btn-primary" id="saveSettingsBtn">Save settings</button></div>
+</div>
+
+<div class="panel" style="max-width:760px">
+<h3 class="vtitle">Your data</h3><p class="vsub">Everything NeedSeek stores lives in this browser's localStorage. You control it fully.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" id="exportBtn">⬇ Export my data (JSON)</button>
+<button class="btn" id="reseedBtn">♻️ Restore demo data</button>
+<button class="btn btn-danger" id="resetBtn">🗑️ Delete all local data</button>
+</div>
+<div class="demo-note" style="margin:24px 0 0">Honest note: ye demo account sirf aapke browser me save hota hai (localStorage). No server, no real account, nothing leaves this device. Clearing browser data — or the delete button above — removes it permanently.</div>
+</div>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
